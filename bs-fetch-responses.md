@@ -27,3 +27,18 @@ let test = () => {
   );
 };
 ```
+If you want to handle the status later, you can use
+```
+let get = (url, callback, handleError) =>
+  Js.Promise.(
+    Fetch.fetch(url)
+    |> then_(response =>
+         Fetch.Response.json(response)
+         |> then_(json => (json, Fetch.Response.status(response)) |> resolve)
+       )
+    |> then_(value => callback(value) |> resolve)
+    |> catch(err => handleError(err) |> resolve)
+    |> ignore
+  );
+```
+Which will return a tuple of `(<encoded json>, <status code>)`
