@@ -16,3 +16,22 @@ Js.Promise.make((~resolve, ~reject) => resolve(. 2))
      Js.Promise.resolve(-2);
    });
 ```
+
+This can be tidied up a bit by wrapping the whole thing in parens, and calling like this:
+```
+Js.Promise.(
+  make((~resolve, ~reject) => resolve(. 2))
+  |> then_(value => {
+       Js.log(value);
+       resolve(value + 2);
+     })
+  |> then_(value => {
+       Js.log(value);
+       resolve(value + 3);
+     })
+  |> catch(err => {
+       Js.log2("Failure!!", err);
+       resolve(-2);
+     })
+);
+```
